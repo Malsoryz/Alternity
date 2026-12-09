@@ -51,7 +51,6 @@
 
           # Flake inputs modules
           inputs.noctalia.homeModules.default
-          inputs.zapfast.homeManagerModules.default
           inputs.spicetify-nix.homeManagerModules.default
 
           # Autoload modules

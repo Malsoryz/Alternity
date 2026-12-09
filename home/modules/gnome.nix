@@ -5,16 +5,23 @@
   ...
 }:
 {
-  home.packages = with pkgs.gnomeExtensions; [
-    clipboard-indicator
-    blur-my-shell
-    emoji-copy
-    launch-new-instance
-    status-icons
-    system-monitor
-    caffeine
-    alphabetical-app-grid
-  ];
+  home.packages =
+    with pkgs.gnomeExtensions;
+    [
+      clipboard-indicator
+      blur-my-shell
+      emoji-copy
+      launch-new-instance
+      status-icons
+      system-monitor
+      caffeine
+      alphabetical-app-grid
+    ]
+    ++ (with pkgs; [
+      nautilus
+      loupe
+      gnome-system-monitor
+    ]);
 
   gtk = {
     enable = true;

@@ -36,6 +36,11 @@
     ];
   };
 
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.alternity = {
     isNormalUser = true;
@@ -227,21 +232,9 @@
     docker-compose
     ctop
 
-    linuxConsoleTools
-    jstest-gtk
-    antimicrox
-    evtest
-
     gparted
 
     ntfs3g
-
-    steam-run
-
-    mangohud
-    gamemode
-    lutris
-    protonplus
 
     devenv
 
@@ -254,9 +247,7 @@
   ];
 
   # Environment Variables
-  environment.variables = {
-    SDL_GAMECONTROLLERCONFIG = "03000000790000000600000010010000,DragonRise Generic,a:b0,b:b1,x:b2,y:b3,back:b8,start:b9,guide:b10,leftstick:b11,rightstick:b12,leftshoulder:b4,rightshoulder:b5,dpup:h0.1,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,leftx:a0,lefty:a1,rightx:a2,righty:a3";
-  };
+  environment.variables = { };
 
   fonts.packages = with pkgs; [
     corefonts

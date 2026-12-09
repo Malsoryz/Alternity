@@ -8,14 +8,6 @@
 let
   # Change into current path
   configurationPath = "/home/alternity/dotfiles";
-
-  antigravity-code = pkgs.symlinkJoin {
-    name = "antigravity-code";
-    paths = [ pkgs.antigravity-ide ];
-    postBuild = ''
-      ln -s $out/bin/antigravity-ide $out/bin/code
-    '';
-  };
 in
 {
   nixpkgs.config.allowUnfree = true;
@@ -30,7 +22,6 @@ in
     qbittorrent
     vlc
     zapfast
-    gnome-system-monitor
 
     openssl
     tree
@@ -49,7 +40,7 @@ in
       ]
     ))
 
-    jetbrains-mono
+    nerd-fonts.jetbrains-mono
 
     # formatter
     nixfmt
@@ -64,15 +55,15 @@ in
     system-test-rebuild = "sudo nixos-rebuild test --flake ${configurationPath}#aru";
 
     home-rebuild = "home-manager switch --flake ${configurationPath}#alternity";
+    home-build = "home-manager build --flake ${configurationPath}#alternity";
 
     all-rebuild = "sudo nixos-rebuild switch --flake ${configurationPath}#aru && home-manager switch --flake ${configurationPath}#alternity";
 
-    ls = "${pkgs.eza}/bin/eza --icons";
-    ll = "${pkgs.eza}/bin/eza -lah --icons";
+    ls = "${pkgs.eza}/bin/eza --icons=always";
+    ll = "${pkgs.eza}/bin/eza -lah --icons=always";
   };
 
   home.sessionVariables = {
-    EDITOR = "${pkgs.antigravity}/bin/antigravity";
     NIX_CONFIG_PATH = configurationPath;
   };
 
@@ -91,11 +82,57 @@ in
     onlyoffice.enable = true;
     obsidian.enable = true;
 
-    # Development
-    antigravity = {
+    mangohud = {
       enable = true;
-      package = antigravity-code;
+      enableSessionWide = false;
+      settings = {
+        ### Tampilan & Posisi
+        legacy_layout = 0;
+        horizontal = 0;
+        round_corners = 10;
+        background_alpha = "0.5";
+        background_color = "020202";
+        font_size = 20;
+        position = "top-left";
+
+        ### Informasi GPU
+        gpu_stats = true;
+        gpu_temp = true;
+        gpu_core_clock = true;
+        gpu_mem_clock = true;
+        gpu_power = true;
+        gpu_text = "GPU";
+        gpu_color = "2E7D32";
+
+        ### Informasi CPU
+        cpu_stats = true;
+        cpu_temp = true;
+        cpu_clock = true;
+        cpu_power = true;
+        cpu_text = "CPU";
+        cpu_color = "1565C0";
+
+        ### Informasi Memori
+        vram = true;
+        ram = true;
+        ram_color = "C62828";
+        vram_color = "AD1457";
+
+        ### Informasi Performa & Framerate
+        fps = true;
+        fps_limit_method = "late";
+        fps_color = "E65100";
+        frame_timing = 1;
+        frametime_color = "00E676";
+
+        ### Tombol Pintasan (Hotkeys)
+        toggle_hud = "Shift_R+F12";
+        toggle_fps_limit = "Shift_L+F1";
+        hud_no_margin = true;
+      };
     };
+
+    # Development
 
     git = {
       enable = true;
@@ -144,7 +181,42 @@ in
     #   };
     # };
 
-    alacritty.enable = true;
+    alacritty = {
+      enable = true;
+      theme = "catppuccin_mocha";
+      settings = {
+        window = {
+          padding = {
+            x = 8;
+            y = 8;
+          };
+
+          opacity = 0.8;
+          blur = true;
+          title = "ALTERNITY";
+        };
+
+        font = {
+          normal = {
+            family = "JetBrainsMono Nerd Font";
+            style = "Regular";
+          };
+          bold = {
+            family = "JetBrainsMono Nerd Font";
+            style = "Bold";
+          };
+          italic = {
+            family = "JetBrainsMono Nerd Font";
+            style = "Italic";
+          };
+          bold_italic = {
+            family = "JetBrainsMono Nerd Font";
+            style = "Bold Italic";
+          };
+          size = 11.0;
+        };
+      };
+    };
 
     fish = {
       enable = true;

@@ -7,8 +7,8 @@
 {
   programs.spicetify = {
     enable = true;
-    theme = spicetify-pkgs.themes.catppuccin;
-    colorScheme = "mocha";
+    theme = spicetify-pkgs.themes.hazy;
+    # colorScheme = "mocha";
 
     enabledExtensions = with spicetify-pkgs.extensions; [
       adblock
