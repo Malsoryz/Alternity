@@ -1,0 +1,19 @@
+{ spicetify-pkgs, ... }:
+{
+  programs.spicetify = {
+    enable = true;
+    theme = spicetify-pkgs.themes.hazy;
+    # colorScheme = "mocha";
+
+    enabledExtensions = with spicetify-pkgs.extensions; [
+      adblock
+      shuffle
+      beautifulLyrics
+    ];
+
+    enabledCustomApps = with spicetify-pkgs.apps; [
+      marketplace
+      newReleases
+    ];
+  };
+}
