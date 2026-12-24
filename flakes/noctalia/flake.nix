@@ -32,7 +32,7 @@
         noctalia.nixosModules.default
         noctalia-greeter.nixosModules.default
         umbriel.nixosModules.default
-        ./modules/nixos.nix
+        ./modules/system/default.nix
       ];
 
       environment.systemPackages = [
@@ -44,7 +44,9 @@
       imports = [
         noctalia.homeModules.default
         umbriel.homeModules.default
-        (import ./modules/home.nix { inherit self pkgs altfn noctalia-plugins; })
+        (import ./modules/home/default.nix { inherit pkgs; })
+        (import ./modules/home/noctalia.nix { inherit self altfn noctalia-plugins; })
+        (import ./modules/home/umbriel.nix { inherit pkgs; })
       ];
     });
   };

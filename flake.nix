@@ -23,6 +23,9 @@
     };
 
     elegant-grub2-themes.url = "github:vinceliuice/elegant-grub2-themes";
+
+    #  Rust apps -- Comment if you don't want to compile at first setup
+    mochy-desktop.url = "github:ryukeicii/Mochy-Desktop/v1.0.8";
   };
 
   outputs =
@@ -36,6 +39,7 @@
       gnome-config,
       noctalia-config,
       elegant-grub2-themes,
+      mochy-desktop,
       ...
     }:
     let
@@ -46,6 +50,7 @@
       pkgs = nixpkgs.legacyPackages.${system};
 
       spicetify-pkgs = spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+      mochy-music = mochy-desktop.packages.${system}.default;
 
       alt-wallpapers = pkgs.runCommand "copy-wallpapers" { } ''
         mkdir -p $out/share/assets/wallpapers
@@ -94,6 +99,7 @@
             alt-wallpapers
             altfn
             spicetify-pkgs
+            mochy-music
             ;
         };
         modules = [

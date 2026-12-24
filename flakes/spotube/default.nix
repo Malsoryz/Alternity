@@ -6,16 +6,22 @@
   dpkg,
   makeWrapper,
   wrapGAppsHook3,
+  alsa-lib,
   glib-networking,
   gtk3,
   libappindicator,
+  libglvnd,
   libnotify,
   libsoup_3,
+  libxtst,
   mpv-unwrapped,
   vlc,
+  wayland,
   xdg-user-dirs,
   webkitgtk_4_1,
 }:
+
+
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "spotube";
@@ -31,11 +37,13 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    alsa-lib
     glib-networking
     gtk3
     libappindicator
     libnotify
     libsoup_3
+    libxtst
     webkitgtk_4_1
   ];
 
@@ -56,16 +64,24 @@ stdenv.mkDerivation (finalAttrs: {
 
   postFixup = ''
     binPath=$(find "$out" -maxdepth 5 -type f -executable -iname "spotube" | head -n 1)
+    runtimeLibs="${
+      lib.makeLibraryPath [
+        libglvnd
+        mpv-unwrapped
+        vlc
+        wayland
+      ]
+    }"
     if [ -n "$binPath" ] && [ "$binPath" != "$out/bin/spotube" ]; then
       mkdir -p "$out/bin"
       makeWrapper "$binPath" "$out/bin/spotube" \
         "''${gappsWrapperArgs[@]}" \
-        --prefix LD_LIBRARY_PATH : "$(dirname "$binPath")/lib:${lib.makeLibraryPath [ mpv-unwrapped vlc ]}" \
+        --prefix LD_LIBRARY_PATH : "$(dirname "$binPath")/lib:$runtimeLibs" \
         --prefix PATH : ${lib.makeBinPath [ xdg-user-dirs ]}
     elif [ -f "$out/bin/spotube" ]; then
       wrapProgram "$out/bin/spotube" \
         "''${gappsWrapperArgs[@]}" \
-        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ mpv-unwrapped vlc ]}" \
+        --prefix LD_LIBRARY_PATH : "$runtimeLibs" \
         --prefix PATH : ${lib.makeBinPath [ xdg-user-dirs ]}
     fi
   '';
@@ -76,7 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
         { suffix, hash }:
         fetchurl {
           name = "Spotube-${finalAttrs.version}-${suffix}";
-          url = "https://github.com{finalAttrs.version}/Spotube-${suffix}";
+          url = "https://github.com/team-spotube/spotube/releases/download/v${finalAttrs.version}/Spotube-${suffix}";
           inherit hash;
         };
     in

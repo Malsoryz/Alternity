@@ -1,4 +1,8 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  mochy-music, # Rust App
+  ...
+}:
 {
   nixpkgs.config.allowUnfree = true;
 
@@ -13,6 +17,8 @@
     vlc
     zapfast
     discord
+
+    libreoffice-qt
 
     openssl
     tree
@@ -40,6 +46,9 @@
 
     php85
     php85Packages.composer
+
+    # Rust Apps
+    mochy-music
   ];
 
   home.shellAliases = {
@@ -59,7 +68,6 @@
     # discord.enable = true;
     bun.enable = true;
     opencode.enable = true;
-    onlyoffice.enable = true;
     obsidian.enable = true;
 
     mangohud = {
